@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AmlToast — Novedades</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --text:#1f2328; --muted:#636c76; --border:#e2e5e9;
+    --accent:#2f9e6b; --accent-soft:#e7f5ee; --badge:#eef1f4; --shadow:0 1px 2px rgba(0,0,0,.06),0 3px 12px rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0e1116; --card:#171b21; --text:#e6e9ee; --muted:#9aa4b1; --border:#262c34;
+      --accent:#4ade80; --accent-soft:#12271c; --badge:#222831; --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55; padding:32px 18px 80px;
+  }
+  .wrap{max-width:720px; margin:0 auto}
+  header.top{display:flex; align-items:center; gap:14px; margin-bottom:6px}
+  .logo{
+    width:44px; height:44px; border-radius:12px; flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent),#1f7f52); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:20px;
+    box-shadow:var(--shadow);
+  }
+  h1{font-size:22px; margin:0; letter-spacing:-.01em}
+  .sub{color:var(--muted); font-size:14px; margin:2px 0 0}
+  .intro{color:var(--muted); font-size:14px; margin:18px 2px 26px}
+  .version{
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:18px 20px; margin:0 0 16px; box-shadow:var(--shadow);
+    scroll-margin-top:20px; transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .version:target{border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+  .vhead{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+  .vnum{font-size:17px; font-weight:700; letter-spacing:-.01em}
+  .vdate{color:var(--muted); font-size:13px}
+  .tag{
+    font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px;
+    background:var(--accent-soft); color:var(--accent); border:1px solid transparent;
+  }
+  ul{margin:0; padding-left:20px}
+  li{margin:6px 0}
+  li b{font-weight:600}
+  .fix::marker{content:"✓  "; color:var(--accent)}
+  footer{color:var(--muted); font-size:12.5px; text-align:center; margin-top:34px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="logo">AT</div>
+    <div>
+      <h1>AmlToast — Novedades</h1>
+      <p class="sub">Relé de notificaciones (pings) de Basecamp</p>
+    </div>
+  </header>
+
+  <p class="intro">
+    Aquí puedes ver qué se ha corregido o añadido en cada versión. Esta página se abre sola tras cada
+    actualización para que sepas qué cambia. Las versiones más recientes aparecen arriba.
+  </p>
+
+  <section class="version" id="v1.1.6">
+    <div class="vhead"><span class="vnum">Versión 1.1.6</span><span class="tag">Actual</span><span class="vdate">29 jul 2026</span></div>
+    <ul>
+      <li class="fix">Las notificaciones <b>pendientes</b> (las bolitas de la parte inferior) ahora también desaparecen cuando abres esa conversación desde el <b>panel lateral</b> de Basecamp, no solo al entrar por la pestaña.</li>
+      <li class="fix">Nueva <b>página de novedades</b>: tras cada actualización se abre automáticamente para contarte qué ha cambiado.</li>
+    </ul>
+  </section>
+
+  <section class="version" id="v1.1.5">
+    <div class="vhead"><span class="vnum">Versión 1.1.5</span><span class="vdate">21 jul 2026</span></div>
+    <ul>
+      <li class="fix"><b>Fallo importante corregido:</b> cuando llegaba un ping con una imagen grande, la app podía dejar de mostrar avisos hasta reiniciarla. Ahora las imágenes se optimizan y la visualización está reforzada para que no vuelva a ocurrir.</li>
+      <li class="fix">Al cerrar un aviso con la <b>X</b>, esa conversación queda <b>marcada como leída</b> en Basecamp (como si hubieras entrado a verla), sin escribir nada.</li>
+    </ul>
+  </section>
+
+  <section class="version" id="v1.1.4">
+    <div class="vhead"><span class="vnum">Versión 1.1.4</span><span class="vdate">10 jul 2026</span></div>
+    <ul>
+      <li class="fix">El botón del <b>ojo</b> ahora envía un texto más breve: <i>"Visto por [tu nombre]."</i></li>
+      <li class="fix">En equipos nuevos, la supresión de las notificaciones nativas de pings de Windows viene <b>activada de fábrica</b>.</li>
+      <li class="fix">El aviso de <b>nueva versión disponible</b> es clicable: al pulsarlo, se instala directamente.</li>
+    </ul>
+  </section>
+
+  <section class="version" id="v1.1.3">
+    <div class="vhead"><span class="vnum">Versión 1.1.3</span><span class="vdate">8 jul 2026</span></div>
+    <ul>
+      <li class="fix">Mejorada la <b>fiabilidad de la extensión</b> de Chrome: ahora se instala y actualiza de forma limpia, esquivando los bloqueos de los perfiles de empresa.</li>
+      <li class="fix">Los ajustes del filtro de pings se aplican desde la propia app, sin tener que actualizar la extensión en cada equipo.</li>
+    </ul>
+  </section>
+
+  <section class="version" id="v1.1.2">
+    <div class="vhead"><span class="vnum">Versión 1.1.2</span><span class="vdate">8 jul 2026</span></div>
+    <ul>
+      <li class="fix">Corregido: los <b>pings de grupo o sala</b> (varias personas) también se silencian en las notificaciones nativas de Windows. Antes se colaban duplicados.</li>
+    </ul>
+  </section>
+
+  <section class="version" id="v1.1.1">
+    <div class="vhead"><span class="vnum">Versión 1.1.1</span><span class="vdate">8 jul 2026</span></div>
+    <ul>
+      <li class="fix">Nuevo aviso que recuerda <b>reiniciar Chrome</b> cuando la extensión aún no se ha activado tras instalar.</li>
+    </ul>
+  </section>
+
+  <section class="version" id="v1.1.0">
+    <div class="vhead"><span class="vnum">Versión 1.1.0</span><span class="vdate">8 jul 2026</span></div>
+    <ul>
+      <li class="fix"><b>Notificaciones pendientes:</b> al pulsar el ojo, el aviso se convierte en una <b>bolita</b> con la foto del remitente que queda flotando sobre la barra de tareas hasta que atiendas esa conversación.</li>
+      <li class="fix"><b>Silencio total:</b> ahora oculta también los avisos en pantalla y las bolitas, y los restaura al reactivar.</li>
+      <li class="fix">Nuevo filtro para silenciar en Windows <b>solo</b> las notificaciones nativas de pings, dejando pasar el resto (tareas, comentarios, menciones).</li>
+      <li class="fix">Varias mejoras en los textos del menú.</li>
+    </ul>
+  </section>
+
+  <section class="version" id="v1.0.0">
+    <div class="vhead"><span class="vnum">Versión 1.0.0</span><span class="vdate">7 jul 2026</span></div>
+    <ul>
+      <li class="fix"><b>Primera versión.</b> AmlToast muestra los pings de Basecamp como avisos persistentes en pantalla y permite responder rápido (visto / 👍) sin entrar al chat. Arranca con Windows y se actualiza solo.</li>
+    </ul>
+  </section>
+
+  <footer>AmlToast · Amusement Logic</footer>
+
+</div>
+</body>
+</html>
